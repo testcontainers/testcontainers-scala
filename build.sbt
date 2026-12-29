@@ -111,6 +111,7 @@ lazy val root = (project in file("."))
     moduleYugabytedb,
     moduleOpensearch,
     moduleK3s,
+    moduleKeycloak,
     allOld
   )
   .settings(noPublishSettings)
@@ -575,4 +576,12 @@ lazy val moduleK3s = project.in(file("modules/k3s"))
     commonSettings,
     name := "testcontainers-scala-k3s",
     libraryDependencies ++= Dependencies.moduleK3s.value
+  )
+
+lazy val moduleKeycloak = (project in file("modules/keycloak"))
+  .dependsOn(core % "compile->compile;test->test;provided->provided", scalatest % "test->test")
+  .settings(commonSettings)
+  .settings(
+    name := "testcontainers-scala-keycloak",
+    libraryDependencies ++= Dependencies.moduleKeycloak.value
   )
