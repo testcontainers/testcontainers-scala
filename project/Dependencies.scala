@@ -50,6 +50,7 @@ object Dependencies {
   private val yugabyteJdbcVersion = "42.3.5-yb-6"
   private val yugabyteJavaDriverVersion = "4.15.0-yb-2-TESTFIX.0"
   private val opensearchTestcontainersVersion = "1.0.0"
+  private val keycloakTestcontainersVersion = "4.4.1"
 
   val allOld = Def.setting(
     PROVIDED(
@@ -382,6 +383,14 @@ object Dependencies {
   val moduleK3s = Def.setting(
     COMPILE(
       "org.testcontainers" % "testcontainers-k3s" % testcontainersVersion
+    )
+  )
+
+  val moduleKeycloak = Def.setting(
+    COMPILE(
+      "com.github.dasniko" % "testcontainers-keycloak" % keycloakTestcontainersVersion
+    ) ++ TEST(
+      "org.scalatest" %% "scalatest" % scalaTestVersion
     )
   )
 }
